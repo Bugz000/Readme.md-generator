@@ -30,11 +30,12 @@ Gui, Show, x127 y87 h399 w410, Readme.MD generator
 Return
 
 SelectFolder:
-FileSelectFolder, SelectedFolder, E:\Dropbox\AHK\
+FileSelectFolder, SelectedFolder, %A_ScriptDir%, 3, Select a project folder to document
 if !(SelectedFolder)
 	return
 guicontrol,, ProjectFolder, % SelectedFolder
-guicontrol,, projectname, % strreplace(Selectedfolder, "E:\Dropbox\AHK\")
+SplitPath, SelectedFolder, ProjectName
+GuiControl,, ProjectName, %ProjectName%
 return
 GuiClose:
 ExitApp
@@ -44,7 +45,7 @@ gui, submit, nohide
 if !(ProjectFolder) OR !(imageURL) OR !(Projectname) OR !(Projectdescription) OR !(installGuide) OR !(Featurelist)
 	msgbox fill out the fields properly fool!
 fileread, gitignore, %ProjectFolder%\.gitignore
-o.= "<a href=" chr(34) "Bugz000.co.uk" chr(34) "><img src=" chr(34) ImageURL chr(34) " title=" chr(34) "Bugz000.co.uk" chr(34) " alt=" chr(34) "Bugz000.co.uk" chr(34) "></a>"
+o.= "Add a project website or contact link here if desired.`n"
 o.="`n" 
 o.="`n # " ProjectName
 o.="`n" 
@@ -83,10 +84,10 @@ o.="`n ## Support"
 o.="`n" 
 o.="`n Reach out to me at;"
 o.="`n" 
-o.="`n - Website at <a href=" chr(34) "bugz000.co.uk" chr(34) " target=" chr(34) "_blank" chr(34) ">`Bugz000.co.uk`</a>"
+o.="Add a project website or contact link here if desired.`n"
 if (forumURL)
 	o.="`n - Forum post at <a href=" chr(34) "https://www.autohotkey.com/boards/viewtopic.php?f=6&t=69856" chr(34) " target=" chr(34) "_blank" chr(34) ">`Autohotkey.com`</a>"
-o.="`n - Facebook at <a href=" chr(34) "https://www.facebook.com/bugz000" chr(34) " target=" chr(34) "_blank" chr(34) ">`Facebook`</a>"
+o.="Add optional social or support links here if desired.`n"
 o.="`n - IRC at <a href=" chr(34) "https://kiwiirc.com/nextclient/irc.freenode.net/#ahk" chr(34) " target=" chr(34) "_blank" chr(34) ">`#AHK`</a>"
 o.="`n"
 o.="`n[Back to top](#Contents)"
@@ -94,7 +95,7 @@ o.="`n ---"
 o.="`n" 
 o.="`n ## About me"
 o.="`n" 
-o.="`n father to my son, Hunter, and with my beautiful wife and fantastic mother, Kaylin, living in the UK, avid hobbyist!"
+o.="Add an optional author bio here.`n"
 o.="`n" 
 o.="`n enjoying all aspects of life, photography, archery, motorcycling, aquariums, astronomy, and ofcourse, computers!"
 o.="`n" 
@@ -109,7 +110,7 @@ o.="`n for this reason, none of my assistance or software costs money, and it ne
 o.="`n" 
 o.="`n Any money we receive will go straight towards bettering my sons life in any way we can!"
 o.="`n" 
-o.="`n [![Support via PayPal](https://cdn.rawgit.com/twolfson/paypal-github-button/1.0.0/dist/button.svg)](https://www.paypal.me/Bugz000/)"
+o.="Add optional social or support links here if desired.`n"
 o.="`n" 
 o.="`n"
 o.="`n[Back to top](#Contents)"
@@ -120,7 +121,7 @@ o.="`n"
 o.="`n [![License](http://img.shields.io/:license-mit-blue.svg?style=flat-square)](http://badges.mit-license.org)"
 o.="`n" 
 o.="`n - **[MIT license](http://opensource.org/licenses/mit-license.php)**"
-o.="`n - Copyright 2019 © <a href=" chr(34) "http://www.Bugz000.co.uk" chr(34) " target=" chr(34) "_blank" chr(34) ">Bugz000</a>."
+o.="- Copyright [year] [author or organization].`n"
 o.="`n"
 o.="`n[Back to top](#Contents)"
 o.="`n ---"
